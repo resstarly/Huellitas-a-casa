@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Huellitas a casa | Adopción responsable</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="js/mascotas.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+    <header class="encabezado">
+        <a class="logo" href="#inicio"><img src="img/logo.webp" alt=""> HUELLITAS A CASA.</a>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#mascotas">Catálogo</a>
+            <a href="#adopcion">Adopción</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+        <button id="btnFavoritos" class="btn-favoritos-header" type="button">Mi lista <span id="contadorFavoritos">0</span></button>
+    </header>
+
+    <section class="banner" id="inicio">
+        <div class="banner-contenido">
+            <p>HUELLITAS A CASA · ADOPCIÓN RESPONSABLE</p>
+            <h1>ENCUENTRA A TU NUEVO COMPAÑERO.</h1>
+            <p>Explora nuestro catálogo, conoce sus historias y agrega a tu lista las mascotas que te gustaría adoptar.</p>
+            <a class="btn-principal" href="#mascotas">Ver mascotas</a>
+        </div>
+        <div class="banner-imagenes">
+            <img src="img/perrito-portada.jfif" alt="Perrito rescatado">
+            <img src="img/gatito-portada.jfif" alt="Gatito rescatado">
+        </div>
+    </section>
+
+    <main id="mascotas" class="contenedor">
+        <div class="titulo-catalogo">
+            <p>CATÁLOGO DE ADOPCIÓN</p>
+            <h2>Encuentra a tu compañero ideal</h2>
+            <span>Busca, filtra y agrega a tu lista las mascotas que llamen tu atención.</span>
+        </div>
+        <section class="filtros" aria-label="Buscar y filtrar mascotas">
+            <input id="buscador" type="search" placeholder="Buscar mascotas..." aria-label="Buscar mascotas por nombre">
+            <select id="categoria" aria-label="Filtrar por especie">
+                <option value="todos">Todas las especies</option>
+                <option value="Perro">Perros</option>
+                <option value="Gato">Gatos</option>
+            </select>
+            <select id="filtroTamano" aria-label="Filtrar por tamaño">
+                <option value="todos">Todos los tamaños</option>
+                <option value="Pequeño">Pequeño</option>
+                <option value="Mediano">Mediano</option>
+                <option value="Grande">Grande</option>
+            </select>
+            <select id="ordenar" aria-label="Ordenar mascotas">
+                <option value="original">Ordenar por</option>
+                <option value="nombre-asc">Nombre: A - Z</option>
+                <option value="edad-asc">Edad: menor a mayor</option>
+                <option value="edad-desc">Edad: mayor a menor</option>
+            </select>
+        </section>
+        <p id="resultadoBusqueda" class="resultado-busqueda" aria-live="polite"></p>
+        <section id="listaMascotas" class="grid-mascotas" aria-label="Mascotas disponibles"></section>
+    </main>
+
+    <div id="overlay" class="overlay"></div>
+    <aside id="panelFavoritos" class="panel-favoritos" inert aria-label="Mi lista de adopción">
+        <div class="panel-encabezado">
+            <h2>Mi lista de adopción</h2>
+            <button id="cerrarFavoritos" type="button">Cerrar</button>
+        </div>
+        <p class="texto-panel">Agrega aquí las mascotas que te interesan para continuar con tu solicitud.</p>
+        <div id="itemsFavoritos" class="items-favoritos"></div>
+        <div class="panel-pie">
+            <div class="resumen-lista"><span>Mascotas seleccionadas</span><strong id="totalSeleccionadas">0</strong></div>
+            <p>¿Listo para dar el siguiente paso?</p>
+            <a class="btn-principal" href="#contacto" id="irAdopcion">Continuar solicitud</a>
+            <button class="vaciar-lista" id="vaciarLista" type="button">Vaciar lista</button>
+        </div>
+    </aside>
+    <div id="notificacion" class="notificacion" role="status"></div>
+
+<section class="adopcion" id="adopcion">
+
+        <div class="titulo-seccion">
+            <p>UNA NUEVA HISTORIA COMIENZA CONTIGO</p>
+            <h2>¿Cómo adoptar?</h2>
+            <span>Conoce los pasos para darle un nuevo hogar a una de nuestras mascotas.</span>
+        </div>
+
+<div class="pasos-adopcion">
+
+            <div class="paso">
+                <span class="numero">01</span>
+                <h3>Elige a tu compañero</h3>
+                <p>Conoce a nuestras mascotas y encuentra aquella con la que conectes.</p>
+            </div>
+
+            <div class="paso">
+                <span class="numero">02</span>
+                <h3>Completa el formulario</h3>
+                <p>Cuéntanos un poquito sobre ti y el hogar que ofrecerás.</p>
+            </div>
+
+            <div class="paso">
+                <span class="numero">03</span>
+                <h3>Conversemos</h3>
+                <p>Realizaremos una entrevista para conocer tus condiciones y resolver tus dudas.</p>
+            </div>
+
+            <div class="paso">
+                <span class="numero">04</span>
+                <h3>¡A casa!</h3>
+                <p>Coordinaremos la entrega para que comience una nueva historia juntos.</p>
+            </div>
+
+        </div>
+
+<div class="requisitos">
+
+            <div class="titulo-requisitos">
+                <p>ANTES DE ADOPTAR</p>
+                <h2>¿Estás listo para adoptar?</h2>
+                <span>Estos son algunos requisitos para ofrecerles una vida feliz y segura.</span>
+            </div>
+
+            <div class="contenedor-requisitos">
+
+                <div class="requisito">
+                    <span class="numero-requisito">01</span>
+                    <h3>Espacio adecuado</h3>
+                    <p>Contar con un hogar seguro y apropiado para la mascota.</p>
+                </div>
+
+                <div class="requisito">
+                    <span class="numero-requisito">02</span>
+                    <h3>Responsabilidad económica</h3>
+                    <p>Tener recursos para su alimentación y atención veterinaria.</p>
+                </div>
+
+                <div class="requisito">
+                    <span class="numero-requisito">03</span>
+                    <h3>Compromiso familiar</h3>
+                    <p>Contar con la aceptación de todos los integrantes del hogar.</p>
+                </div>
+
+                <div class="requisito">
+                    <span class="numero-requisito">04</span>
+                    <h3>Tiempo y dedicación</h3>
+                    <p>Disponer de tiempo para sus cuidados y compañía.</p>
+                </div>
+
+                <div class="requisito">
+                    <span class="numero-requisito">05</span>
+                    <h3>Datos personales</h3>
+                    <p>Presentar DNI y completar el formulario de adopción.</p>
+                </div>
+
+                <div class="requisito">
+                    <span class="numero-requisito">06</span>
+                    <h3>Compromiso de por vida</h3>
+                    <p>Asumir la responsabilidad de cuidarla durante toda su vida.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="frase-adopcion">
+            <h3>Adoptar no cambia el mundo entero,</h3>
+            <h2>pero sí cambia el mundo de alguien.</h2>
+        </div>
+
+    </section>
+
+<section class="nosotros" id="nosotros">
+
+        <div class="imagen-nosotros">
+            <img src="img/mascotas-rescatadas.jpg" alt="Mascotas rescatadas">
+            <span>UNA SEGUNDA OPORTUNIDAD</span>
+        </div>
+
+        <div class="texto-nosotros">
+
+            <p class="subtitulo-nosotros">CONOCE NUESTRA INICIATIVA</p>
+
+            <h2>Detrás de cada huellita hay una historia.</h2>
+
+            <p>
+                Huellitas a casa nace con el propósito de brindar
+                nuevas oportunidades a las mascotas que han sido
+                rescatadas y necesitan encontrar una familia.
+            </p>
+
+            <p>
+                Creemos que todos los animales merecen crecer en
+                un ambiente seguro, recibir cariño y tener una
+                familia que los cuide y proteja.
+            </p>
+
+            <p>
+                Por eso, buscamos conectar a cada mascota con
+                personas dispuestas a ofrecerles un hogar lleno
+                de amor y responsabilidad.
+            </p>
+
+            <div class="valores">
+
+                <div class="valor">
+                    <h3>01</h3>
+                    <p>Respeto por los animales</p>
+                </div>
+
+                <div class="valor">
+                    <h3>02</h3>
+                    <p>Adopción responsable</p>
+                </div>
+
+                <div class="valor">
+                    <h3>03</h3>
+                    <p>Nuevas oportunidades</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+<section class="contacto" id="contacto">
+
+        <div class="titulo-contacto">
+            <p>ESTAMOS AQUÍ PARA AYUDARTE</p>
+            <h2>¿Quieres darle un hogar a una huellita?</h2>
+            <span>Si tienes dudas sobre nuestras mascotas o el proceso de adopción, escríbenos.</span>
+        </div>
+
+        <div class="contenedor-contacto">
+
+<div class="info-contacto">
+
+                <h3>Hablemos de adopción</h3>
+
+                <p>
+                    Estamos felices de ayudarte a encontrar
+                    a tu próximo compañero.
+                </p>
+
+                <div class="dato-contacto">
+                    <h4>Correo electrónico</h4>
+                    <p>contacto@huellitasacasa.com</p>
+                </div>
+
+                <div class="dato-contacto">
+                    <h4>Atención</h4>
+                    <p>Lunes a sábado</p>
+                </div>
+
+                <div class="dato-contacto">
+                    <h4>Ubicación</h4>
+                    <p>Lima, Perú</p>
+                </div>
+
+            </div>
+
+<div class="formulario">
+
+                <h3>Envíanos un mensaje</h3>
+
+                <form id="form-contacto">
+
+                    <label for="nombre">Nombre completo</label>
+                    <input type="text" id="nombre" placeholder="Escribe tu nombre" required>
+
+                    <label for="correo">Dato de contacto</label>
+                    <input type="text" id="correo" placeholder="Puedes escribir letras o números" required>
+
+                    <label for="asunto">Asunto</label>
+                    <input type="text" id="asunto" placeholder="¿Sobre qué deseas consultar?" required>
+
+                    <label for="mensaje">Mensaje</label>
+                    <textarea id="mensaje" rows="4" placeholder="Escribe tu mensaje" required></textarea>
+
+                    <button type="submit">Enviar mensaje</button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+<footer>
+        <div class="footer-logo">
+            <div class="footer-marca">
+                <img src="img/logo.webp" alt="Logo de Huellitas a casa">
+                <span>Huellitas a casa</span>
+            </div>
+            <p>Una segunda oportunidad para encontrar el amor.</p>
+        </div>
+        <div class="footer-enlaces">
+            <a href="#inicio">Inicio</a>
+            <a href="#mascotas">Catálogo</a>
+            <a href="#adopcion">Adopción</a>
+            <a href="#nosotros">Nosotros</a>
+        </div>
+        <div class="footer-final">
+            <p>© 2026 Huellitas a casa. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
